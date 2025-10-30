@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DermAid - Skin Disease Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>DermAid</h1>
+            <p>AI-Powered Skin Disease Detection</p>
+        </header>
+        
+        <main>
+            <div class="upload-box">
+                <h2>Upload Skin Image</h2>
+                <form action="/predict" method="post" enctype="multipart/form-data">
+                    <div class="file-input-wrapper">
+                        <input type="file" name="file" id="file" accept="image/*" required>
+                        <label for="file" class="file-label">Choose Image</label>
+                        <span id="file-name">No file chosen</span>
+                    </div>
+                    <button type="submit" class="btn-submit">Analyze Image</button>
+                </form>
+            </div>
+            
+            <div class="info-box">
+                <h3>How It Works</h3>
+                <ul>
+                    <li>Upload a clear image of the affected skin area</li>
+                    <li>Our AI model analyzes the image</li>
+                    <li>Get instant diagnosis with confidence score</li>
+                    <li>Receive information about the detected condition</li>
+                </ul>
+                <p class="disclaimer">⚠️ This tool is for informational purposes only. Please consult a healthcare professional for proper diagnosis and treatment.</p>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        document.getElementById('file').addEventListener('change', function(e) {
+            const fileName = e.target.files[0]?.name || 'No file chosen';
+            document.getElementById('file-name').textContent = fileName;
+        });
+    </script>
+</body>
+</html>
